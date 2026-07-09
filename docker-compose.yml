@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  phonebook-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: phonebook-app:latest
+    container_name: phonebook_container
+    # network_mode: host # Commented out because host network mode is not supported on Windows Docker Desktop
+    environment:
+      - DISPLAY=${DISPLAY_IP}
+      - QT_QPA_PLATFORM=xcb
+      - LIBGL_ALWAYS_INDIRECT=1
+      - QT_DEBUG_PLUGINS=1
+      - XDG_RUNTIME_DIR=/tmp
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ./contacts.db:/app/contacts.db
+      - ./config.json:/app/config.json
+    restart: "no"
